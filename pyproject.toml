@@ -1,0 +1,21 @@
+[project]
+name = "day11-video-projects"
+version = "0.1.0"
+description = "FastAPI 入门 · 短视频项目的创建与查询"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2,<3",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.30,<1",
+]
+
+[dependency-groups]
+dev = ["httpx2>=2,<3", "pytest>=8.3,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 92
