@@ -5,9 +5,6 @@ from app.dependencies import get_project_service
 from app.schemas.project import ProjectCreate, ProjectResponse, ProjectUpdate, ProjectStatResponse, BudgetTransferRequest, ProjectListResponse
 from app.services.project_service import ProjectService
 
-from app.dependencies import get_project_repository
-from app.repositories.project_repository import ProjectRepository
-
 from app.schemas.video import VideoResponse
 
 from typing import Literal

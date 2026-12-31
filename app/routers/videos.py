@@ -1,10 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 
-from app.dependencies import get_video_service, get_project_service
+from app.dependencies import get_video_service
 from app.schemas.video import VideoCreate, VideoResponse, VideoWithProjectResponse, VideoUpdate
 from app.services.video_service import VideoService
-
-from app.services.project_service import ProjectService
 
 
 router = APIRouter(prefix="/videos", tags=["视频管理"])
@@ -41,3 +39,11 @@ def delete_video(
     return {
         "message": "删除成功"
     }
+
+
+@router.post("/{video_id}/view", response_model=VideoResponse)
+def increment_video_views(
+    video_id: int,  
+    service: VideoService = Depends(get_video_service)
+):
+    return service.increment_video_views(video_id)

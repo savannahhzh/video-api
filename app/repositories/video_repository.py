@@ -1,6 +1,6 @@
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.models.project import Project
@@ -74,3 +74,24 @@ class VideoRepository:
             self.db.rollback()
             raise
         return True
+
+
+    def increment_video_views(self, video_id) -> Video | None:
+        try:
+            stmt = (
+                update(Video)
+                .where(Video.id == video_id)
+                .values(views = Video.views + 1)
+            )
+            result = self.db.execute(stmt)
+
+            if result.rowcount == 0:
+                self.db.rollback()
+                return None
+            
+            self.db.commit()
+        except Exception:
+            self.db.rollback()
+            raise
+        
+        return self.get_by_id(video_id)

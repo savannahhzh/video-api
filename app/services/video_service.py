@@ -26,3 +26,10 @@ class VideoService:
     def delete_video(self, video_id):
         if not self.repository.delete_by_id(video_id):
             raise NotFoundError("视频不存在")
+
+
+    def increment_video_views(self, video_id):
+        video = self.repository.increment_video_views(video_id)
+        if video is None:
+            raise NotFoundError("视频不存在")
+        return video

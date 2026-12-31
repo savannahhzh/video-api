@@ -15,7 +15,7 @@ Repository负责数据读写。
 '''
 from app.exceptions import BadRequestError, ConflictError, NotFoundError
 from app.repositories.project_repository import ProjectRepository
-from app.repositories.sqlite_video_repository import SQLiteVideoRepository
+from app.repositories.video_repository import VideoRepository
 from app.schemas.project import ProjectCreate, ProjectUpdate
 
 class ProjectService:
@@ -29,7 +29,7 @@ class ProjectService:
     这种将一个对象需要的依赖从外部传入的方式，就叫依赖注入。
     一个类不一定要自己创建所需对象，也可以由外部创建好，再传递给它
   '''
-  def __init__(self, repository: ProjectRepository, video_repository: SQLiteVideoRepository):
+  def __init__(self, repository: ProjectRepository, video_repository: VideoRepository):
     self.repository = repository
     self.video_repository = video_repository
   '''
@@ -55,7 +55,7 @@ class ProjectService:
     page_size: int = 10,
   ):
     items,total = self.repository.get_all(
-       keyword=keyword,
+      keyword=keyword,
       status=status,
       page=page,
       page_size=page_size,

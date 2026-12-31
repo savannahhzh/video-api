@@ -193,3 +193,24 @@ def test_transfer_budget_success_and_rollback(client):
     assert ok.status_code == 200
     assert ok.json()["from_project"]["budget"] == 60
     assert ok.json()["to_project"]["budget"] == 90
+
+
+
+def test_increment_video_views(client):
+    project_id = client.post("/projects", json={"name": "成长日记test", "budget": 50}).json()["id"]
+    video_id = client.post(
+        "/videos",
+        json={"project_id": project_id, "title": "第一次翻身", "duration_sec": 45, "views": 0},
+    ).json()["id"]
+    
+    first = client.post(f"/videos/{video_id}/view")
+    assert first.status_code == 200
+    assert first.json()["views"] == 1
+
+    second = client.post(f"/videos/{video_id}/view")
+    assert second.status_code == 200
+    assert second.json()["views"] == 2
+
+    missing = client.post("/videos/999/view")
+    assert missing.status_code == 404
+    assert missing.json()["code"] == "NOT_FOUND"
